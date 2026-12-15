@@ -60,10 +60,32 @@ label new_game_plus:
 # TODO POR DEFAULT las velocidad de avance de letras no debe estar al maximo
 
 
-# El juego comienza aquí.
+## -- PROLOGO --------------
+    ## --- Fist Run Experience
+    # if persistent.primer_0:
+    #[X?]    $ _preferences.afm_enable = False
+    #     # MINI GUIi / bienvenida / prologo
+    #     show bg_room
+    #     show eileen_happy
+    #     e "hi"
+    #[X?]    $ _preferences.afm_enable = True
+    #     $ persistent.primer_0 = False
+## ------------------------------
+
+
 
 label start:
     $ _quit_slot = "quitsave"
+
+label .prolog:
+    if persistent.primera_vez:
+        $ persistent.primera_vez = False
+        $ renpy.save_persistent()
+        "Este es el prólogo exclusivo de la primera vez..."
+        "Aquí ocurre todo tu prólogo..."
+
+label .true_start:
+# El juego comienza aquí.
 
     if not persistent.first_start:
         $ persistent.first_start = True

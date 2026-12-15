@@ -16,18 +16,6 @@
     # titulo del juego (opcional)
 
 
-                        # $ renpy.block_rollback()
-
-                        # $ _old_game_menu_screen = _game_menu_screen
-                        # $ _game_menu_screen = None
-                        # $ _old_history = _history
-                        # $ _history = False
-
-                        # python:
-                        # if config.splashscreen_suppress_overlay:
-                        #     renpy.dynamic(suppress_overlay=True, _confirm_quit=False)
-                        # renpy.dynamic(_autosave=False)
-
 
     # --- 1. SELECCIÓN DE IDIOMA (UNA SOLA VEZ) --- TODO:
     # if not persistent.chose_lang:
@@ -160,16 +148,89 @@
 
 
 
-                            # $ _game_menu_screen = _old_game_menu_screen
-                            # $ del _old_game_menu_screen
-                            # $ _history = _old_history
-                            # $ del _old_history
-
-                            # $ renpy.block_rollback()
-
 
 
     # return
+
+
+
+
+####### lo que quiero controlar       $ config.rollback_enabled = False
+
+    # Antes #- ----------------------------
+    ## PARTIR DE AQUI SE IMPIDE EL AVANCE POR CLICK
+    ## las interaciones del jugador estan limitadas a menus de eleeciones y entradas de texto
+    # python:
+    #     renpy.dynamic("quick_menu", "_skipping", "_rollback", "_dismiss_pause")
+    #     quick_menu = False # Oculta el quick menu
+    #     _skipping = False # impide hacer skipping salto [usando Ctrl]
+    #     _rollback = False # no se puede usar el retroceso
+    #     _dismiss_pause = False # el jugador no puede cortar tranciciones o pausas
+
+        ## Renpy se encarga de:
+        ## _history = False # No genera registro en el historial
+        ## _autosave = False # no ocurran los autosaves
+        ## _game_menu_screen = None # No se puede entrar el menu del juego
+
+
+    # Despues # ---------------------------
+
+        ## Código ---------------------------------------------------------------------
+    ## puedes ejecutar otras cosas. como progreso en tiempo real sin estar activo
+    ## el juego
+
+    # CODE
+
+    # -------------------------------------------------------------------------
+    # ------ sacar de aqui, llevar splash label o pre main menu label -----------
+    # TODO Agregar un mensaje aleatoreo tipo mine craft
+    # pero esto mejor en la label splash
+    #python:
+    #    sml = len(screen_message) - 1
+    #    rand_num = renpy.random.randint(0, sml)
+    #    rand_text = screen_message[rand_num]
+
+    # esto des de una pantalla aqui esto debe cambiar por algo equivalente para
+    # que se vea el mensaje en el truecenter
+    #vbox:
+    #    xalign 0.0 yalign 0.0
+    #    xoffset 15 yoffset 15
+    #    spacing 15
+    #    ## TODO elegir cual estos dos text es mejor
+    #    text "[rand_text!t]": # text rand_t: # TODO esto debe cambiarse por ' personaje "mensaje" '
+    #        size 30
+    #        color "ffffff"
+    #        outlines [ (1, "#000000", 0, 0) ]
+    # --------------------------------------------------------------------------
+    # $ renpy.save_persistent()
+
+
+# LO QUE OCURRE ANTES DURANTE Y DESPUES DE SPLAHSSCREEN
+
+    # $ renpy.block_rollback()
+
+    # $ _old_game_menu_screen = _game_menu_screen
+    # $ _game_menu_screen = None
+    # $ _old_history = _history
+    # $ _history = False
+
+    # python hide:
+    #     for i in config.main_menu_stop_channels:
+    #         renpy.music.stop(channel=i, fadeout=0.0)
+
+    # if renpy.has_label("splashscreen") and (not _restart) and (not renpy.os.environ.get("RENPY_SKIP_SPLASHSCREEN", None)):
+    #     call _splashscreen from _call_splashscreen_1
+
+    # $ _game_menu_screen = _old_game_menu_screen
+    # $ del _old_game_menu_screen
+    # $ _history = _old_history
+    # $ del _old_history
+
+    # $ renpy.block_rollback()
+
+
+
+
 
 # --- LABELS DE SOPORTE PARA LA VERIFICACIÓN DE EDAD ---
 
@@ -249,33 +310,113 @@
 
 
 ## @Config: Textos de los disclaimers esenciales (editables).
-define TEXTO_FICCION = _("Esta es una obra de ficción. Personajes, lugares y acontecimientos son ficticios. Cualquier semejanza con la realidad es coincidencia.")
-define TEXTO_COPYRIGHT = _("© 20xx estudio_test. Todos los derechos reservados.")
-define TEXTO_CONTENIDO_ADULTO = _("Este juego contiene contenido sexual explícito. Solo para mayores de 18 años. Todos los personajes son adultos.")
-define TEXTO_AVISO_ADULTO = _("Si no eres mayor de edad, no debes acceder a este contenido.")
+define TEXT_FICTION = _("Esta es una obra de ficción. Personajes, lugares y acontecimientos son ficticios. Cualquier semejanza con la realidad es coincidencia.")
+define TEXT_COPYRIGHT = _("© 20xx estudio_test. Todos los derechos reservados.")
+define TEXT_ADULT_CONTENT = _("Este juego contiene contenido sexual explícito. Solo para mayores de 18 años. Todos los personajes son adultos.")
+define TEXT_ADULT_WARNING = _("Si no eres mayor de edad, no debes acceder a este contenido.")
 
 ## @Config: Créditos del motor y publisher (placeholder).
-define CREDITOS_RENPY = _("Hecho con Ren'Py. Ren'Py es software libre bajo licencia MIT. Visita renpy.org para más información.")
-define CREDITOS_PUBLISHER = _("publisher_name - año")
+define CREDITS_RENPY = _("Hecho con Ren'Py.")
+define CREDITS_PUBLISHER = _("publisher_name - año")
+define CREDITS_DEVELOPER = _("Creditos de developrer")
 
 ## @Config: Título del juego (sección opcional).
-define TITULO_JUEGO = "Nombre del Juego"
-define SUBTITULO_JUEGO = "Subtítulo opcional"
+define GAME_TITLE = "Nombre del Juego"
+define GAME_SUBTITLE = "Subtítulo opcional"
+
+## @Config: Updater
+# URL base donde estará tu archivo updates.json
+define UPDATE_URL = "https://tudominio.com"
+
+# Variable para recordar si hay actualización disponible en el menú
+default hay_actualizacion = False
 
 # --- 2. PERSISTENCIA INDEPENDIENTE (FIRST RUN) -----------------------------
 
-default persistent.splash_idioma_ok = False      # Selección de idioma completada
-default persistent.splash_accesibilidad_ok = False # Configuración de accesibilidad vista
-default persistent.splash_disclaimers_ok = False # Disclaimers aceptados
-default persistent.splash_edad_ok = False        # Verificación de edad realizada
-default persistent.splash_narrativa_ok = False   # Mini-prólogo completado
+default persistent.splash_ok = False      # splash completado por primera vez
+default persistent.splash_disclaimers_ok = False
+default persistent.adult_dlc_installed = True # TODO esto va en el dlc, aqui por tema de test
+default persistent.age_verified = False
 
 # --- 3. PANTALLAS REUTILIZABLES (SCREENS) ----------------------------------
+
+screen pantalla_aviso(title, message, bg="#000000", ok_text=_("Aceptar"), ok_action=Return(True), cancel_text=None, cancel_action=Return(False), time=None):
+    modal True
+    zorder 150
+
+    add Solid(bg)
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 35
+        xmaximum 1100
+
+        label title:
+            xalign 0.5
+            # text_size 48
+            # text_bold True
+            # text_color "#ffffff"
+
+        text message:
+            justify True
+            xalign 0.5
+            # size 28
+            # color "#e0e0e0"
+
+        # CASO 1: Hay tiempo -> Se activa el timer y NO se muestran botones
+        if time is not None:
+            timer time action ok_action
+
+        # CASO 2: No hay tiempo -> Se muestran los botones (1 o 2)
+        else:
+            hbox:
+                xalign 0.5
+                spacing 60
+
+                textbutton ok_text:
+                    action ok_action
+                    text_size 32
+
+                if cancel_text is not None:
+                    textbutton cancel_text:
+                        action cancel_action
+                        text_size 32
+
+    # XXXXXXXXXXXXXXXXXXXXXXxxxx ejemplo de uso
+                # default persistent.aviso_aceptado = False
+
+                # label splashscreen:
+
+                #     if not persistent.aviso_aceptado:
+                #         # CASO 2 (Sin tiempo -> Muestra botón(es))
+                #         call screen pantalla_aviso(
+                #             titulo="ADVERTENCIA DE CONTENIDO",
+                #             mensaje="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.",
+                #             fondo="images/bg_disclaimer.png",
+                #             texto_aceptar="Aceptar",
+                #             accion_aceptar=[
+                #                 SetField(persistent, "aviso_aceptado", True),
+                #                 Return(True)
+                #             ]
+                #         )
+                #     else:
+                #         # CASO 1 (Con tiempo -> Oculta botones automáticamente y cierra solo)
+                #         call screen pantalla_aviso(
+                #             titulo="ADVERTENCIA DE CONTENIDO",
+                #             mensaje="Este juego contiene escenas intensas.",
+                #             fondo="images/bg_disclaimer.png",
+                #             tiempo=3.0
+                #         )
+
+                #     return
+    # ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZzzz
+
+
 
 ## Pantalla base para mostrar texto centrado con fondo negro.
 screen texto_centrado(titulo, subtitulo=None, tiempo=None):
     zorder 100
-    add Solid("#000000")
+    #[x]add Solid("#000000")
     vbox:
         align (0.5, 0.5)
         spacing 20
@@ -298,7 +439,7 @@ screen texto_centrado(titulo, subtitulo=None, tiempo=None):
 ## Pantalla de selección de idioma (inspirada en el launcher).
 screen selector_idioma():
     modal True
-    add Solid("#000000")
+    #[x]add Solid("#000000")
     
     # Variable de pantalla: idioma seleccionado temporalmente.
     # Se inicializa con la preferencia actual del jugador.
@@ -307,61 +448,91 @@ screen selector_idioma():
     python:
         idiomas_disponibles = scan_translations()
         # Salvaguarda: si por cualquier motivo la lista llega vacía,
-        # caemos a English (None = idioma por defecto de Ren'Py).
+        # caemos a None (None = idioma por defecto del juego).
         if not idiomas_disponibles:
-            idiomas_disponibles = [(None, "English")]
+            idiomas_disponibles = [(None, IDIOMA_ORIGEN_NOMBRE)]
         solo_un_idioma = len(idiomas_disponibles) <= 1
     
     if solo_un_idioma:
-        # No hay nada que elegir (solo inglés o lista vacía).
+        # No hay nada que elegir (solo None o lista vacía).
         # Aplicamos el idioma por defecto y salimos sin mostrar UI.
-        timer 0.1 action [Language(None), SetVariable("persistent.splash_idioma_ok", True), Return()]
+        timer 0.1 action [Language(None), Return()]
     else:
         vbox:
             align (0.5, 0.5)
             spacing 25
             
-            text _("Selecciona tu idioma"):
-                font "DejaVuSans.ttf"
-                size 45
-                color "#ffffff"
+            label _("Selecciona tu idioma"):
                 xalign 0.5
             
             null height 20
             
             # Lista de idiomas: el seleccionado se resalta en amarillo.
-            for lang_id, lang_name in idiomas_disponibles:
-                textbutton lang_name:
-                    action SetScreenVariable("idioma_temp", lang_id)
-                    text_font "DejaVuSans.ttf"
-                    text_size 30
-                    text_color ("#ffff00" if idioma_temp == lang_id else "#ffffff")
-                    text_hover_color "#ffff00"
-                    xalign 0.5
+            viewport:
+             
+                xsize 300
+                ysize 400
+                xalign 0.5
+                scrollbars "vertical"
+                mousewheel True
+                draggable True
+                arrowkeys True
+                side_xalign 1.0
+                vscrollbar_unscrollable "hide"
+
+                vbox:
+                    spacing 4
+                    xfill True
+            
+                    for lang_id, lang_name in idiomas_disponibles:
+                        textbutton lang_name:
+                            action SetScreenVariable("idioma_temp", lang_id)
+                            text_font "DejaVuSans.ttf"
+                            text_size 30
+                            text_color ("#ffff00" if idioma_temp == lang_id else "#ffffff")
+                            text_hover_color "#ffff00"
+                            xalign 0.5
             
             null height 30
             
             # Botón de aceptar: aplica el idioma elegido y guarda la preferencia.
             textbutton _("Aceptar"):
-                action [Language(idioma_temp), SetVariable("persistent.splash_idioma_ok", True), Return()]
+                action [Language(idioma_temp), Return()]
                 text_font "DejaVuSans.ttf"
                 text_size 35
                 text_color "#ffffff"
                 text_hover_color "#00ff00"
                 xalign 0.5
 
+
 ## Pantalla de confirmación de accesibilidad (sí/no).
 screen pregunta_accesibilidad():
     modal True
-    add Solid("#000000")
+
     vbox:
         align (0.5, 0.5)
         spacing 20
-        text _("¿Deseas configurar las opciones de accesibilidad ahora?") font "DejaVuSans.ttf" size 30 color "#ffffff" text_align 0.5 xalign 0.5
+
+        text _("¿Deseas configurar las opciones de accesibilidad ahora?"):
+            font "DejaVuSans.ttf"
+            size 30
+            color "#ffffff"
+            text_align 0.5
+            xalign 0.5
+
         hbox:
+            xalign 0.5
             spacing 50
-            textbutton _("Sí") action [ShowMenu("preferences"), SetVariable("persistent.splash_accesibilidad_ok", True), Return(True)]
-            textbutton _("No") action [SetVariable("persistent.splash_accesibilidad_ok", True), Return(False)]
+
+            textbutton _("Sí"):
+                action [Preference("accessibility menu"), Return(True)]
+
+            textbutton _("No"):
+                action Return(False)
+
+
+
+
 
 ## Pantalla para mostrar disclaimers con botón de aceptar.
 screen disclaimer_con_aceptar(texto):
@@ -377,89 +548,136 @@ screen disclaimer_con_aceptar(texto):
 
 label splashscreen:
     # --- SECUENCIA CONDICIONAL ---
-    call .idioma
-    call .accesibilidad
-    call .creditos_y_disclaimers
-    call .edad_y_dlc
-    call .narrativa_bienvenida
-    call .titulo_final
+    scene black
+    # if not persistent.splash_ok:
+    #     call .idioma
+    #     call .accessibility # TODO: aceptar no habre la pantalla de accesibilidad
+    #     $ persistent.splash_ok = True
+    #call .updater
+    # call .age_verification
+    # call .credits
+    # call .disclaimers
+    # call .title    
+    # call .narrativa_bienvenida # TODO Mandar a label before:main_menu
 
     return
 
 # --- 4.1. Label local: Selección de idioma (first run) ---
 label .idioma:
-    if persistent.splash_idioma_ok:
-        return
-
     call screen selector_idioma
-    # La acción del botón ya guarda persistent.splash_idioma_ok y cambia el idioma.
+
     return
 
 # --- 4.2. Label local: Configuración de accesibilidad (first run) ---
-label .accesibilidad:
-    if persistent.splash_accesibilidad_ok:
-        return
-
-    #[X] scene black
+label .accessibility:
     call screen pregunta_accesibilidad
     # Si el jugador acepta, se abre el menú de preferencias (accesibilidad).
     # Ren'Py restaurará automáticamente la pantalla al volver.
+    pause 0.1
+    
     return
 
-# --- 4.3. Label local: Créditos y disclaimers esenciales ---
-label .creditos_y_disclaimers:
-    # Créditos del motor (siempre se muestran, temporizados).
-    #[X] scene black
-    show screen texto_centrado(CREDITOS_RENPY, tiempo=3.0)
-    pause 3.0
-    hide screen texto_centrado
+# --- 4.3. Label local: Actualización --- # TODO: Arreglar
+label .updater: 
 
-    # Disclaimers: primera vez requiere aceptación explícita.
-    if not persistent.splash_disclaimers_ok:
-        call screen disclaimer_con_aceptar(TEXTO_FICCION + "\n\n" + TEXTO_COPYRIGHT)
-        if persistent.adult_dlc_installed:
-            call screen disclaimer_con_aceptar(TEXTO_CONTENIDO_ADULTO + "\n\n" + TEXTO_AVISO_ADULTO)
-    else:
-        # Ejecuciones posteriores: solo aviso temporizado.
-        show screen texto_centrado(TEXTO_FICCION, tiempo=5.0)
-        pause 5.0
-        hide screen texto_centrado
-        if persistent.adult_dlc_installed:
-            show screen texto_centrado(TEXTO_CONTENIDO_ADULTO, tiempo=5.0)
-            pause 5
-            hide screen texto_centrado
+    # Mostramos aviso temporal mientras Ren'Py consulta el servidor (0.1s para que dibuje la pantalla antes de congelar la red)
+    show screen pantalla_aviso(title=_("Conectando"), message=_("Buscando actualizaciones disponibles..."), time=3.1, ok_action=Return(False))
+    pause 0.1
+
+    # Comprobamos si hay actualización (devuelve True o False)
+    $ hay_actualizacion = updater.can_update(UPDATE_URL)
+
+    hide screen pantalla_aviso
+
+    # Si hay actualización, preguntamos al jugador usando tus 2 botones
+    if hay_actualizacion:
+        call screen pantalla_aviso(title=_("¡Actualización disponible!"), message=_("Se ha encontrado una nueva versión del juego. ¿Deseas descargarla e instalarla ahora?"), ok_text=_("Actualizar ahora"), ok_action=Return(True), cancel_text=_("Más tarde"), cancel_action=Return(False))
+
+        # Si el jugador pulsó "Actualizar ahora" (_return es True)
+        if _return:
+            $ updater.update(UPDATE_URL, restart=True)
+
     return
 
 # --- 4.4. Label local: Verificación de edad y DLC ---
-label .edad_y_dlc:
-    # Solo se ejecuta si el DLC está instalado y no se ha verificado antes.
-    if not persistent.adult_dlc_installed or persistent.splash_edad_ok:
+label .age_verification:
+    # -------------------------------------------------------------------------
+    # ESCENARIO 1: El juego es completamente para adultos y NO tiene DLC.
+    # Si el DLC no está instalado, pero el juego base ya es adulto,
+    # la verificación debe ejecutarse siempre (primera vez), y si no se
+    # puede determinar la edad, se pregunta. Si el jugador dice No, se cierra.
+    # -------------------------------------------------------------------------
+    if not persistent.adult_dlc_installed or persistent.age_verified:
+        if persistent.adult_dlc_installed:  # DEBUG_LINE
+            "dlc presente"
+        else:
+            "no dlc"
+
+        if persistent.age_verified:
+            "edad ya verificada"
+        else:
+            "edad no verificada" # DEBUG_LINE
         return
 
     # Obtener rango de edad de la plataforma.
-    $ age_lower, age_upper = renpy.get_user_age()
+    #$ age_lower, age_upper = renpy.get_user_age()
+    $ age_upper = 12
 
     if age_upper < 18:
         # Menor de edad confirmado: denegar acceso al DLC.
-        #[X] scene black
-        show screen texto_centrado(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido."), tiempo=4.0)
-        pause 4.0
-        hide screen texto_centrado
-        # No se marca splash_edad_ok, pero se permite continuar con el juego base.
+        show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido."), time=4.0)
+        pause 1.0 #4
+        hide screen pantalla_aviso
+        # No se marca splash_adult_ok, pero se permite continuar con el juego base.
     elif age_lower >= 18:
         # Mayor de edad confirmado: permitir acceso.
-        $ persistent.splash_edad_ok = True
+        $ persistent.splash_adult_ok = True
     else:
         # Rango desconocido (ej. escritorio, (-1, 150)): no se puede verificar.
         # Se muestra un aviso y se permite continuar, pero no se autoriza el DLC.
         #[X] scene black
         show screen texto_centrado(_("Verificación de edad no disponible."), _("No se pudo verificar tu edad. El contenido para adultos permanecerá bloqueado."), tiempo=4.0)
-        pause 4.0
+        pause 1.0 #4
         hide screen texto_centrado
         # No se marca persistent.splash_edad_ok.
     return
 
-# --- 4.5. Label local: Experiencia narrativa de bienvenida (first run) ---
+# --- 4.5. Label local: Créditos y disclaimers esenciales ---
+label .credits:
+    # Créditos del motor (siempre se muestran, temporizados).
+    #[X] scene black
+    show screen texto_centrado(CREDITS_RENPY, tiempo=3.0)
+    pause 3.0
+    hide screen texto_centrado
+
+    # # Disclaimers: primera vez requiere aceptación explícita.
+    # if not persistent.splash_disclaimers_ok:
+    #     call screen disclaimer_con_aceptar(TEXT_FICTION + "\n\n" + TEXT_COPYRIGHT)
+    #     if persistent.adult_dlc_installed:
+    #         call screen disclaimer_con_aceptar(TEXT_ADULT_CONTENT + "\n\n" + TEXT_ADULT_WARNING)
+    # else:
+    #     # Ejecuciones posteriores: solo aviso temporizado.
+    #     show screen texto_centrado(TEXT_FICTION, tiempo=5.0)
+    #     pause 5.0
+    #     hide screen texto_centrado
+    #     if persistent.adult_dlc_installed:
+    #         show screen texto_centrado(TEXT_ADULT_CONTENT, tiempo=5.0)
+    #         pause 5
+    #         hide screen texto_centrado
+    return
+
+# --- 4.6. Label local: Discliamers () ---
+label .disclaimers:
+
+    if not persistent.splash_disclaimers_ok:
+        # CASO 2 (Sin tiempo -> Muestra botón(es))
+        call screen pantalla_aviso(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.", bg="#f00", ok_text="OK", ok_action=[SetField(persistent, "aviso_aceptado", True), Return(True)])
+    else:
+        # CASO 1 (Con tiempo -> Oculta botones automáticamente y cierra solo)
+        call screen pantalla_aviso(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas.", bg="#0f0", time=3.0)
+    return
+
+# --- 4.6. Label local: Experiencia narrativa de bienvenida (first run) ---
 label .narrativa_bienvenida:
     if persistent.splash_narrativa_ok:
         return
@@ -488,11 +706,11 @@ label .narrativa_bienvenida:
     $ persistent.splash_narrativa_ok = True
     return
 
-# --- 4.6. Label local: Título del juego (opcional) ---
-label .titulo_final:
+# --- 4.7. Label local: Título del juego (opcional) ---
+label .title:
     # Sección opcional; se puede desactivar comentando esta llamada o la línea.
     #[X] scene black
-    show screen texto_centrado(TITULO_JUEGO, SUBTITULO_JUEGO, tiempo=3.0)
+    show screen texto_centrado(GAME_TITLE, GAME_SUBTITLE, tiempo=3.0)
     pause 3.0
     hide screen texto_centrado
     with dissolve
@@ -524,10 +742,6 @@ init python:
         """
         languages = list(renpy.known_languages())
 
-        # Eliminar 'piglatin' (usado solo para pruebas).
-        if "piglatin" in languages:
-            languages.remove("piglatin")
-
         # Crear lista (id, nombre traducido) de los idiomas de tl/.
         rv = [
             (i, renpy.translate_string("{#language name and font}", i))
@@ -542,3 +756,75 @@ init python:
         rv.insert(0, (None, IDIOMA_ORIGEN_NOMBRE))
 
         return rv
+
+
+
+
+    ### TODO PLANEADO. sacado de otro lado asi que hay que adecuar
+
+    ## mini opening  ..........................................................
+    ## [Se muestra siempre]
+    ## [ si es video y no se ha visto al menos usa sola vez no se puede cortar]
+
+    ## [Si es código el avance de dialgos será automatico, sin interaccion del click]
+    ## para el avance automatico tambien se puede usar -> {w=1.0} y {nw}.
+    ## otra opción es usar preferences.afm_enable = True y preferences.afm_enable = False
+
+    ## agrega tu VIDEO aqui
+
+    ## inicia avance automatico, dar clicks no lo interrumpe
+    # python:
+    #     preferences.afm_after_click = True
+    #     preferences.afm_enable = True
+    #     old_afm_time = preferences.afm_time
+    #     preferences.afm_time = 30
+
+    ### TODO agregar linea para inicair la replay
+
+    ## agrega tu CODIGO aquí
+    # scene bg black
+
+    # if gui.language == "japanese-normal": # TODO buscar otra condición
+    #     vcentered_n "日本語" # {w=0.5} {nw}
+
+    #     vcentered_n "日本語2"
+    # else:
+    #     centered_n "Japonés"
+
+    #     centered_n "Japonés2"
+
+    ### TODO agregar linea para terminar la replay
+
+    ## permitiravance por clicks
+    # python:
+    #     preferences.afm_after_click = False
+    #     preferences.afm_enable = False
+    #     preferences.afm_time = old_afm_time
+    #     del old_afm_time
+
+    ## mini prologo .............................................................
+    ## [Una sola vez]
+
+    ## TODO: agregar mini prologo[-],
+
+    # if not persistent.splash:
+    #     scene bg white
+    #     e "gracias por descargar este juego. {p=0.5} {nw}"
+
+    #     ### TODO agregar linea para replay
+
+    #     e "1... {p=0.5}2 {nw}"
+
+    #     e "2... {p=0.5}3 {nw}"
+
+    #     ###  TODO agregar linea para terminar la replay
+
+    #     $ persistent.splash = True
+
+
+    ## Código ---------------------------------------------------------------------
+    ## puedes ejecutar otras cosas. como progreso en tiempo real sin estar activo
+    ## el juego
+
+    # CODE
+

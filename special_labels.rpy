@@ -26,18 +26,20 @@
 # * Autoguardado silencioso: Guardar datos críticos en persistent justo antes de que la aplicación se cierre por completo.
 
 
-
+default persistent.primera_vez = True
 
 label before_main_menu:
 # Se ejecuta al antes del main menu
 
-    $ _preferences.afm_enable = False
+    # algo ocurre qye al correr las experiencias de inicio se queda pegada el cuadro de dialogo
 
     ## --- First Run --- # TODO: CAMBIAR NOMBRE
     if persistent.primera_vez:
-        $ persistent.primera_vez = False
-        jump start
+        $ Start()()
 
+    # aqui otras magias
+    $ _preferences.afm_enable = False
+    
     return 
 
 
