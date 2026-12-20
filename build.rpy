@@ -1,4 +1,46 @@
-﻿# build.rpy
+﻿
+## Información de build ########################################################
+##
+## TODO: ??
+
+#init offset = -2
+
+define build.year = "2026"  # [+] <- NOTE:puede que cambie con actualizaciones, parches o dlcs
+# EXAMPLE: [2020, 2000-2020]
+
+define build.developer = "developer_team"
+
+define build.edition = "standar" # [+]
+## CHECE ONE: [demo, _trial, press, standar, premium]
+
+define build.rated = "all" # [+]
+## CHECE ONE: [all, censored, 18+]
+
+# • ESRB (Norteamérica): E, E10+, T, M, AO, RP, RP 17+
+# • PEGI (Europa): 3, 7, 12, 16, 18, !
+# • CERO (Japón): A, B, C, D, Z
+# • USK (Alemania): 0, 6, 12, 16, 18
+# • ACB (Australia): G, PG, M, MA 15+, R 18+, RC
+# • ClassInd (Brasil): L, 10, 12, 14, 16, 18
+# • GRAC (Corea del Sur): ALL, 12, 15, 19
+# • GSRR (Taiwán): 0+, 6+, 12+, 15+, 18+
+# • SMECCV (México): A, B, B15, C, D
+# • IARC (Global / Digital): 3+, 7+, 12+, 16+, 18+
+
+
+define build.market = "general"
+## CHECE ONE: [general, Steam, itch.io, None]
+
+define build.platform = "multiplataform"
+## CHECE ONE: [multiplataform, PC, Linux, Macintosh, Windows, Android, _iOS, Web]
+
+
+# temporal TODO: ??? 
+define my_config.dlc = []
+
+#########33333 ########33 ##########3 ###########33
+
+# build.rpy
 init python:
     import os
     import datetime
@@ -72,12 +114,14 @@ init python:
 # ARCHIVO GENERADO AUTOMÁTICAMENTE - NO MODIFICAR MANUALMENTE
 # Variables específicas para la distribución: {edition_key}-{market_key}-{target}
 
-define gui.year = "{now.year}"
-define gui.developer = "TuNombreEstudio"
-define gui.edition = "{datos['edition']}"
-define gui.rated = "{datos['rated']}"
-define gui.market = "{market}"
-define gui.platform = "{platform}"
+define build.year = "{now.year}"
+define build.developer = "TuNombreEstudio"
+define build.edition = "{datos['edition']}"
+define build.rated = "{datos['rated']}"
+define build.market = "{market}"
+define build.platform = "{platform}"
+
+
 """
         ruta_archivo = os.path.join("game", "gui_developer_variables.rpy")
         with open(ruta_archivo, "w", encoding="utf-8") as archivo:

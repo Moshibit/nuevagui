@@ -25,16 +25,13 @@
 # * Negarse a cerrar (Terror / Meta): En juegos de terror psicológico, puedes hacer que al intentar cerrar el juego aparezca un diálogo donde el villano o una IA te diga "No puedes irte todavía" y te devuelva a la partida (usando return en lugar de renpy.quit()).
 # * Autoguardado silencioso: Guardar datos críticos en persistent justo antes de que la aplicación se cierre por completo.
 
-
-default persistent.primera_vez = True
-
 label before_main_menu:
 # Se ejecuta al antes del main menu
 
     # algo ocurre qye al correr las experiencias de inicio se queda pegada el cuadro de dialogo
 
     ## --- First Run --- # TODO: CAMBIAR NOMBRE
-    if persistent.primera_vez:
+    if persistent.first_run:
         $ Start()()
 
     # aqui otras magias

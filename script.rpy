@@ -1,4 +1,4 @@
-﻿# Coloca el código de tu juego en este archivo.
+﻿# Coloca el código defirst_run tu juego en este archivo.
 
 # Declara los personajes usados en el juego como en el ejemplo:
 
@@ -6,7 +6,9 @@ define e = Character("Eileen")
 
 # --- Presistentes ---
 default persistent.first_start= False
+default persistent.first_run = True
 default persistent.end_game = False
+
 default persistent.unlocked_routes = set()
 default persistent.after_story_unlocked = set()
 default persistent.ends = set()
@@ -22,6 +24,9 @@ default persistent.chose_lang = False
 default persistent.asked_accessibility = False
 
 
+# --- Default ---
+default is_new_game_plus = False
+
 # Diccionarios para nombres más legibles
 define route_titles = {
     "route_1": "Camino del Bosque",
@@ -34,6 +39,7 @@ define after_titles = {
     "after_friendship": "Amistad Eterna"
 }
 
+# TODO POR DEFAULT las velocidad de avance de letras no debe estar al maximo
 
 label end_chapter:
 # Se ejecuta al finalizar capítulos (responsabilidad del programador hacer llamada)
@@ -52,37 +58,56 @@ label title(message, subtitle=None):
     return
 
 
-label new_game_plus:
-    # TODO: new game actions # TODO: quizas deberia mejor cargarse en una special label, o en star, usando una flag 
-    "Comienzas una nueva partida con ventajas especiales"
-    jump start
-
-# TODO POR DEFAULT las velocidad de avance de letras no debe estar al maximo
-
-
-## -- PROLOGO --------------
-    ## --- Fist Run Experience
-    # if persistent.primer_0:
-    #[X?]    $ _preferences.afm_enable = False
-    #     # MINI GUIi / bienvenida / prologo
-    #     show bg_room
-    #     show eileen_happy
-    #     e "hi"
-    #[X?]    $ _preferences.afm_enable = True
-    #     $ persistent.primer_0 = False
-## ------------------------------
-
-
-
 label start:
+    # Antes de iniciar aqui se hacen cambios
     $ _quit_slot = "quitsave"
 
-label .prolog:
-    if persistent.primera_vez:
-        $ persistent.primera_vez = False
-        $ renpy.save_persistent()
-        "Este es el prólogo exclusivo de la primera vez..."
-        "Aquí ocurre todo tu prólogo..."
+label .fist_run_experience:
+    # animación / bienvenida / guía / tutorial /
+    if persistent.first_run:
+        "Este es el la experiencia exclusiva de la primera vez..."
+        
+        $ _history_list.clear()
+        $ persistent.first_run = False
+        # $ renpy.save_persistent()
+        
+
+
+# # --- 4.6. Label local: Experiencia narrativa de bienvenida (first run) ---
+# label .narrativa_bienvenida:
+#     if persistent.splash_narrativa_ok:
+#         return
+
+#     # --- RESTRICCIONES TEMPORALES ---
+#     $ _history = False                # Desactivar historial
+#     $ renpy.block_rollback()          # Bloquear rollback
+#     $ _game_menu_screen = None        # Deshabilitar menú de juego (guardar/cargar)
+#     $ quick_menu = False              # Ocultar menú rápido
+
+#     # --- MINI-PRÓLOGO (contenido editable) ---
+#     #[X] scene black
+#     with dissolve
+#     "Bienvenido a nombre_del_juego."
+#     "Esta es una breve experiencia de introducción."
+#     "Disfruta de tu estancia."
+#     # Aquí se pueden añadir diálogos, imágenes, etc.
+
+#     # --- RESTAURAR PREFERENCIAS ---
+#     $ _history = True
+#     $ _game_menu_screen = "save"      # Restaurar valor por defecto (o el que uses)
+#     $ quick_menu = True
+#     # Nota: renpy.block_rollback() solo bloquea hasta ese punto; el rollback
+#     # vuelve a estar disponible para acciones posteriores.
+
+#     $ persistent.splash_narrativa_ok = True
+#     return
+
+
+
+label .new_game_plus:
+    # aqui van las magias para game plus # TODO: hacer los cambios 
+    if is_new_game_plus:
+        "Comienzas una nueva partida con ventajas especiales"
 
 label .true_start:
 # El juego comienza aquí.
@@ -118,7 +143,7 @@ label .true_start:
 
     "3"
 
-    return
+    return # return temporal
         
 
     "Ruta común..."

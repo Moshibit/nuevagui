@@ -334,13 +334,12 @@ default hay_actualizacion = False
 # --- 2. PERSISTENCIA INDEPENDIENTE (FIRST RUN) -----------------------------
 
 default persistent.splash_ok = False      # splash completado por primera vez
-default persistent.splash_disclaimers_ok = False
-default persistent.adult_dlc_installed = True # TODO esto va en el dlc, aqui por tema de test
 default persistent.age_verified = False
 
 # --- 3. PANTALLAS REUTILIZABLES (SCREENS) ----------------------------------
 
 screen pantalla_aviso(title, message, bg="#000000", ok_text=_("Aceptar"), ok_action=Return(True), cancel_text=None, cancel_action=Return(False), time=None):
+    # TODO: hacer mas bonita, similar a screen confirm. @ cambiar nombre
     modal True
     zorder 150
 
@@ -437,9 +436,13 @@ screen texto_centrado(titulo, subtitulo=None, tiempo=None):
         timer tiempo action Return()
 
 ## Pantalla de selección de idioma (inspirada en el launcher).
+# TODO: Mejorar
 screen selector_idioma():
     modal True
-    #[x]add Solid("#000000")
+
+    zorder 150
+    
+    #style_prefix ""
     
     # Variable de pantalla: idioma seleccionado temporalmente.
     # Se inicializa con la preferencia actual del jugador.
@@ -453,85 +456,64 @@ screen selector_idioma():
             idiomas_disponibles = [(None, IDIOMA_ORIGEN_NOMBRE)]
         solo_un_idioma = len(idiomas_disponibles) <= 1
     
-    if solo_un_idioma:
-        # No hay nada que elegir (solo None o lista vacía).
-        # Aplicamos el idioma por defecto y salimos sin mostrar UI.
-        timer 0.1 action [Language(None), Return()]
-    else:
-        vbox:
-            align (0.5, 0.5)
-            spacing 25
-            
-            label _("Selecciona tu idioma"):
-                xalign 0.5
-            
-            null height 20
-            
-            # Lista de idiomas: el seleccionado se resalta en amarillo.
-            viewport:
-             
-                xsize 300
-                ysize 400
-                xalign 0.5
-                scrollbars "vertical"
-                mousewheel True
-                draggable True
-                arrowkeys True
-                side_xalign 1.0
-                vscrollbar_unscrollable "hide"
+    add "gui/overlay/confirm.png"
 
-                vbox:
-                    spacing 4
-                    xfill True
-            
-                    for lang_id, lang_name in idiomas_disponibles:
-                        textbutton lang_name:
-                            action SetScreenVariable("idioma_temp", lang_id)
-                            text_font "DejaVuSans.ttf"
-                            text_size 30
-                            text_color ("#ffff00" if idioma_temp == lang_id else "#ffffff")
-                            text_hover_color "#ffff00"
-                            xalign 0.5
-            
-            null height 30
-            
-            # Botón de aceptar: aplica el idioma elegido y guarda la preferencia.
-            textbutton _("Aceptar"):
-                action [Language(idioma_temp), Return()]
-                text_font "DejaVuSans.ttf"
-                text_size 35
-                text_color "#ffffff"
-                text_hover_color "#00ff00"
-                xalign 0.5
+    frame:
+        background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+        padding gui.confirm_frame_borders.padding
+        xalign 0.5
+        yalign 0.5
 
+        if solo_un_idioma:
+            # No hay nada que elegir (solo None o lista vacía).
+            # Aplicamos el idioma por defecto y salimos sin mostrar UI.
+            timer 0.1 action [Language(None), Return()]
+        else:
+            vbox:
+                align (0.5, 0.5)
+                spacing 25
+                
+                label _("Selecciona tu idioma"):
+                    xalign 0.5
+                
+                null height 20
+                
+                # Lista de idiomas: el seleccionado se resalta en amarillo.
+                viewport:
+                
+                    xsize 300
+                    ysize 400
+                    xalign 0.5
+                    scrollbars "vertical"
+                    mousewheel True
+                    draggable True
+                    arrowkeys True
+                    side_xalign 1.0
+                    vscrollbar_unscrollable "hide"
 
-## Pantalla de confirmación de accesibilidad (sí/no).
-screen pregunta_accesibilidad():
-    modal True
-
-    vbox:
-        align (0.5, 0.5)
-        spacing 20
-
-        text _("¿Deseas configurar las opciones de accesibilidad ahora?"):
-            font "DejaVuSans.ttf"
-            size 30
-            color "#ffffff"
-            text_align 0.5
-            xalign 0.5
-
-        hbox:
-            xalign 0.5
-            spacing 50
-
-            textbutton _("Sí"):
-                action [Preference("accessibility menu"), Return(True)]
-
-            textbutton _("No"):
-                action Return(False)
-
-
-
+                    vbox:
+                        spacing 4
+                        xfill True
+                
+                        for lang_id, lang_name in idiomas_disponibles:
+                            textbutton lang_name:
+                                action SetScreenVariable("idioma_temp", lang_id)
+                                text_font "DejaVuSans.ttf"
+                                text_size 30
+                                text_color ("#ffff00" if idioma_temp == lang_id else "#ffffff")
+                                text_hover_color "#ffff00"
+                                xalign 0.5
+                
+                null height 30
+                
+                # Botón de aceptar: aplica el idioma elegido y guarda la preferencia.
+                textbutton _("Aceptar"):
+                    action [Language(idioma_temp), Return()]
+                    text_font "DejaVuSans.ttf"
+                    text_size 35
+                    text_color "#ffffff"
+                    text_hover_color "#00ff00"
+                    xalign 0.5
 
 
 ## Pantalla para mostrar disclaimers con botón de aceptar.
@@ -547,18 +529,25 @@ screen disclaimer_con_aceptar(texto):
 # --- 4. LÓGICA PRINCIPAL (LABEL GLOBAL) ------------------------------------
 
 label splashscreen:
+    
+    # scene black 
+    
+    $ renpy.dynamic("quick_menu", "_skipping", "_rollback", "_dismiss_pause")
+    $ quick_menu = False
+    $ _skipping = False
+    $ _rollback = False
+    $ if persistent.first_run: _dismiss_pause = False
+
     # --- SECUENCIA CONDICIONAL ---
-    scene black
-    # if not persistent.splash_ok:
-    #     call .idioma
-    #     call .accessibility # TODO: aceptar no habre la pantalla de accesibilidad
-    #     $ persistent.splash_ok = True
+    if not persistent.splash_ok and not config.developer:
+        call .idioma            # Solo 1 Vez
+        call .accessibility     # Solo 1 Vez
+    $ persistent.splash_ok = True
     #call .updater
-    # call .age_verification
+    call .age_verification      # Solo 1 Vez
     # call .credits
-    # call .disclaimers
-    # call .title    
-    # call .narrativa_bienvenida # TODO Mandar a label before:main_menu
+    # call .disclaimers         # Solo 1 Vez, se da aceptar. y luego usa tiempo
+    # call .title               #
 
     return
 
@@ -570,10 +559,10 @@ label .idioma:
 
 # --- 4.2. Label local: Configuración de accesibilidad (first run) ---
 label .accessibility:
-    call screen pregunta_accesibilidad
+    call screen confirm(_("¿Deseas configura las opciones de accesibilidad?"), [Preference("accessibility menu"), Return(True)], Return(False) )
+    pause 0.1
     # Si el jugador acepta, se abre el menú de preferencias (accesibilidad).
     # Ren'Py restaurará automáticamente la pantalla al volver.
-    pause 0.1
     
     return
 
@@ -608,38 +597,52 @@ label .age_verification:
     # puede determinar la edad, se pregunta. Si el jugador dice No, se cierra.
     # -------------------------------------------------------------------------
     if not persistent.adult_dlc_installed or persistent.age_verified:
-        if persistent.adult_dlc_installed:  # DEBUG_LINE
-            "dlc presente"
-        else:
-            "no dlc"
-
-        if persistent.age_verified:
-            "edad ya verificada"
-        else:
-            "edad no verificada" # DEBUG_LINE
         return
 
     # Obtener rango de edad de la plataforma.
-    #$ age_lower, age_upper = renpy.get_user_age()
-    $ age_upper = 12
+    $ age_lower, age_upper = renpy.get_user_age()
 
     if age_upper < 18:
         # Menor de edad confirmado: denegar acceso al DLC.
-        show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido."), time=4.0)
-        pause 1.0 #4
+        if EROGE:
+            show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
+        elif persistent.first_run:
+            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
+        else: 
+            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), time=3)
+        pause 0.1 #4->3
         hide screen pantalla_aviso
-        # No se marca splash_adult_ok, pero se permite continuar con el juego base.
+        $ persistent.adult_dlc_installed = False
+        # TODO: verla forma de modificar el rated a "all [restinged]"
+        # No se marca persistent.age_verified, pero se permite continuar con el juego base.
     elif age_lower >= 18:
         # Mayor de edad confirmado: permitir acceso.
-        $ persistent.splash_adult_ok = True
+        $ persistent.age_verified = True
+        $ persistent.adult_dlc_installed = True
     else:
         # Rango desconocido (ej. escritorio, (-1, 150)): no se puede verificar.
         # Se muestra un aviso y se permite continuar, pero no se autoriza el DLC.
-        #[X] scene black
-        show screen texto_centrado(_("Verificación de edad no disponible."), _("No se pudo verificar tu edad. El contenido para adultos permanecerá bloqueado."), tiempo=4.0)
+        call screen pantalla_aviso(_("Verificación de edad no disponible."), _("No se pudo verificar tu edad.\n\n¿Eres mayor de edad."), ok_text=_("Sí"), ok_action=Return(True), cancel_text=_("No"), cancel_action=Return(False))
         pause 1.0 #4
-        hide screen texto_centrado
+        hide screen pantalla_aviso
+        if not _return and EROGE:
+            show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
+        elif not _return and persistent.first_run:
+            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
+            $ persistent.adult_dlc_installed = False
+            # TODO: verla forma de modificar el rated a "all [restinged]"
+            # No se marca persistent.age_verified, pero se permite continuar con el juego base.
+        elif not _return: 
+            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), time=3)
+            $ persistent.adult_dlc_installed = False
+            # TODO: verla forma de modificar el rated a "all [restinged]"
+            # No se marca persistent.age_verified, pero se permite continuar con el juego base.
+        else:
+            $ persistent.age_verified = True
+            $ persistent.adult_dlc_installed = True
         # No se marca persistent.splash_edad_ok.
+        pause 0.1
+        hide screen pantalla_aviso
     return
 
 # --- 4.5. Label local: Créditos y disclaimers esenciales ---
@@ -677,34 +680,7 @@ label .disclaimers:
         call screen pantalla_aviso(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas.", bg="#0f0", time=3.0)
     return
 
-# --- 4.6. Label local: Experiencia narrativa de bienvenida (first run) ---
-label .narrativa_bienvenida:
-    if persistent.splash_narrativa_ok:
-        return
 
-    # --- RESTRICCIONES TEMPORALES ---
-    $ _history = False                # Desactivar historial
-    $ renpy.block_rollback()          # Bloquear rollback
-    $ _game_menu_screen = None        # Deshabilitar menú de juego (guardar/cargar)
-    $ quick_menu = False              # Ocultar menú rápido
-
-    # --- MINI-PRÓLOGO (contenido editable) ---
-    #[X] scene black
-    with dissolve
-    "Bienvenido a nombre_del_juego."
-    "Esta es una breve experiencia de introducción."
-    "Disfruta de tu estancia."
-    # Aquí se pueden añadir diálogos, imágenes, etc.
-
-    # --- RESTAURAR PREFERENCIAS ---
-    $ _history = True
-    $ _game_menu_screen = "save"      # Restaurar valor por defecto (o el que uses)
-    $ quick_menu = True
-    # Nota: renpy.block_rollback() solo bloquea hasta ese punto; el rollback
-    # vuelve a estar disponible para acciones posteriores.
-
-    $ persistent.splash_narrativa_ok = True
-    return
 
 # --- 4.7. Label local: Título del juego (opcional) ---
 label .title:

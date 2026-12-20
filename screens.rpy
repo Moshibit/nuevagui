@@ -606,7 +606,7 @@ screen submenu_screen: # --- Submenús ---
     # TODO: hacer que sea una pantalla completa y no una ventana flotante.
     #       poner boton de return para regresar al mine menu. 
     #       eliminar el zorder y añadir tag menu, quitar el close layer
-    # NOTE: persistene.end_game, persistent.unlyocked_routes y 
+    # NOTE: persistent.end_game, persistent.unlyocked_routes y 
     #       persistent.after_story_unlocked deben definirse = True 
     #       en algun lugar del script de juego
 
@@ -625,7 +625,7 @@ screen submenu_screen: # --- Submenús ---
                 label _("Menú de inicio")
                 textbutton "▶ " + _("Nueva partida") action Start()
                 if persistent.end_game:
-                    textbutton "➕ " + _("Nueva partida +") action Start("new_game_plus")
+                    textbutton "➕ " + _("Nueva partida +") action [SetVariable("is_new_game_plus", True), Start()]
                 if persistent.unlocked_routes:
                     textbutton "🔀 " + _("Selector de Rutas") action [ShowMenu("route_selector"), Hide("submenu_screen")]
                 if persistent.after_story_unlocked:
