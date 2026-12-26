@@ -15,8 +15,6 @@
     # Experiencia first run una sola vez
     # titulo del juego (opcional)
 
-
-
     # --- 1. SELECCIÓN DE IDIOMA (UNA SOLA VEZ) --- TODO:
     # if not persistent.chose_lang:
     #     call screen language_selection_screen
@@ -51,9 +49,6 @@
     # pause(1.0)
     # hide screen title_screenSS
     # with dissolve
-
-
-
 
     # ----------------------------------------------------------------------------
     # # --- FASE 2.5: SELECCIÓN DE IDIOMA (SOLO LA PRIMERA VEZ) ---
@@ -103,7 +98,6 @@
     #     with Pause(4.0)
 # -----------------------------------------------------------------------------------------
 
-
 # ADVERTENCIA DE CONTENIDO ADULTO
 
 # Este videojuego contiene material explícito de naturaleza erótica, desnudez y temas para audiencias maduras.
@@ -146,14 +140,7 @@
     #     # Marca la primera ejecución como completada.
     #     $ persistent.first_run_completed = True
 
-
-
-
-
     # return
-
-
-
 
 ####### lo que quiero controlar       $ config.rollback_enabled = False
 
@@ -171,7 +158,6 @@
         ## _history = False # No genera registro en el historial
         ## _autosave = False # no ocurran los autosaves
         ## _game_menu_screen = None # No se puede entrar el menu del juego
-
 
     # Despues # ---------------------------
 
@@ -292,10 +278,8 @@
 
 
 
-
-
 # =============================================================================
-# SISTEMA DE SPLASHSCREEN Y FIRST RUN (MONOLÍTICO)
+# SISTEMA DE SPLASHSCREEN Y FIRST RUN
 # -----------------------------------------------------------------------------
 # Toda la lógica reside en el label global "splashscreen".
 # Las secciones internas se gestionan con labels locales (label .nombre).
@@ -316,7 +300,6 @@ define TEXT_ADULT_CONTENT = _("Este juego contiene contenido sexual explícito. 
 define TEXT_ADULT_WARNING = _("Si no eres mayor de edad, no debes acceder a este contenido.")
 
 ## @Config: Créditos del motor y publisher (placeholder).
-define CREDITS_RENPY = _("Hecho con Ren'Py.")
 define CREDITS_PUBLISHER = _("publisher_name - año")
 define CREDITS_DEVELOPER = _("Creditos de developrer")
 
@@ -338,48 +321,56 @@ default persistent.age_verified = False
 
 # --- 3. PANTALLAS REUTILIZABLES (SCREENS) ----------------------------------
 
-screen pantalla_aviso(title, message, bg="#000000", ok_text=_("Aceptar"), ok_action=Return(True), cancel_text=None, cancel_action=Return(False), time=None):
+screen popup_dialog(title, message=None, ok_text=_("Aceptar"), ok_action=Return(True), cancel_text=None, cancel_action=Return(False), time=None):
     # TODO: hacer mas bonita, similar a screen confirm. @ cambiar nombre
     modal True
-    zorder 150
 
-    add Solid(bg)
+    zorder 150 #250?
 
-    vbox:
-        align (0.5, 0.5)
-        spacing 35
-        xmaximum 1100
+    style_prefix "confirm"
 
-        label title:
+    add "gui/overlay/confirm.png"
+
+    frame:
+
+        vbox:
             xalign 0.5
-            # text_size 48
-            # text_bold True
-            # text_color "#ffffff"
+            yalign 0.5
+            spacing 45
+            #xmaximum 1100
 
-        text message:
-            justify True
-            xalign 0.5
-            # size 28
-            # color "#e0e0e0"
-
-        # CASO 1: Hay tiempo -> Se activa el timer y NO se muestran botones
-        if time is not None:
-            timer time action ok_action
-
-        # CASO 2: No hay tiempo -> Se muestran los botones (1 o 2)
-        else:
-            hbox:
+            label title:
+                style "confirm_prompt"
                 xalign 0.5
-                spacing 60
+                
 
-                textbutton ok_text:
-                    action ok_action
-                    text_size 32
+            if message is not None:
+                text message:
+                    style "confirm_prompt_text"
+                    xalign 0.5
+                    justify True
 
-                if cancel_text is not None:
-                    textbutton cancel_text:
-                        action cancel_action
-                        text_size 32
+            # CASO 1: Hay tiempo -> Se activa el timer y NO se muestran botones
+            if time is not None:
+                timer time action ok_action
+
+            # CASO 2: No hay tiempo -> Se muestran los botones (1 o 2)
+            else:
+                hbox:
+                    xalign 0.5
+                    spacing 150
+
+                    textbutton ok_text action ok_action
+
+                    if cancel_text is not None:
+                        textbutton cancel_text action cancel_action
+
+    ## Clic derecho o escape responden "no".
+    if time is None:
+        if cancel_text is not None:
+            key "game_menu" action cancel_action
+        else:
+            key "game_menu" action ok_action
 
     # XXXXXXXXXXXXXXXXXXXXXXxxxx ejemplo de uso
                 # default persistent.aviso_aceptado = False
@@ -388,7 +379,7 @@ screen pantalla_aviso(title, message, bg="#000000", ok_text=_("Aceptar"), ok_act
 
                 #     if not persistent.aviso_aceptado:
                 #         # CASO 2 (Sin tiempo -> Muestra botón(es))
-                #         call screen pantalla_aviso(
+                #         call screen popup_dialog(
                 #             titulo="ADVERTENCIA DE CONTENIDO",
                 #             mensaje="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.",
                 #             fondo="images/bg_disclaimer.png",
@@ -400,7 +391,7 @@ screen pantalla_aviso(title, message, bg="#000000", ok_text=_("Aceptar"), ok_act
                 #         )
                 #     else:
                 #         # CASO 1 (Con tiempo -> Oculta botones automáticamente y cierra solo)
-                #         call screen pantalla_aviso(
+                #         call screen popup_dialog(
                 #             titulo="ADVERTENCIA DE CONTENIDO",
                 #             mensaje="Este juego contiene escenas intensas.",
                 #             fondo="images/bg_disclaimer.png",
@@ -516,6 +507,35 @@ screen selector_idioma():
                     xalign 0.5
 
 
+## Pantall para mostrar los logos
+screen logo_centrado(titulo, subtitulo=None, logo=None, time=None):
+    zorder 100
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 20
+
+        add Composite((100, 300),(0, 0), Solid("#3a6ea5"), (10, 40), Text("Ícono\nLogo", size=16)): # [X]
+        # add logo: # TODO: remplazar Placeholder por add logo
+            xalign 0.5
+
+        text titulo:
+            font "DejaVuSans.ttf"
+            size 45
+            color "#ffffff"
+            text_align 0.5
+            xalign 0.5
+        if subtitulo:
+            text subtitulo:
+                font "DejaVuSans.ttf"
+                size 30
+                color "#ffffff"
+                text_align 0.5
+                xalign 0.5
+    if time:
+        timer time action Return()
+
+
 ## Pantalla para mostrar disclaimers con botón de aceptar.
 screen disclaimer_con_aceptar(texto):
     modal True
@@ -525,6 +545,25 @@ screen disclaimer_con_aceptar(texto):
         spacing 30
         text texto font "DejaVuSans.ttf" size 28 color "#ffffff" text_align 0.5 xalign 0.5
         textbutton _("Aceptar") action [SetVariable("persistent.splash_disclaimers_ok", True), Return()]
+
+
+screen skip_splash_button():
+    # Asegura que el botón siempre esté por encima de las imágenes del splash
+    zorder 150
+
+    textbutton "Saltar >>":
+        # Posición en la esquina inferior derecha
+        align (1.0, 1.0)
+        offset (-40, -40)
+
+        # Estilo del texto del botón
+        text_size 28
+        text_color "#cccccc"
+        text_hover_color "#ffffff"
+        text_outlines [(2, "#000000", 0, 0)]
+
+        # Acción: oculta este botón y salta al final del splashscreen
+        action [Hide("boton_saltar_splash"), Jump("splashscreen.end_splashscreen")]
 
 # --- 4. LÓGICA PRINCIPAL (LABEL GLOBAL) ------------------------------------
 
@@ -543,11 +582,14 @@ label splashscreen:
         call .idioma            # Solo 1 Vez
         call .accessibility     # Solo 1 Vez
     $ persistent.splash_ok = True
-    #call .updater
-    call .age_verification      # Solo 1 Vez
-    # call .credits
-    # call .disclaimers         # Solo 1 Vez, se da aceptar. y luego usa tiempo
-    # call .title               #
+    call .age_verification
+    call .end_splashscreen
+    # call .updater               # Nunca la primera vez
+    call .credits               # la primera vez no se puede pasar por clicks 
+    # call .disclaimers           # Solo 1 vez se da acepta. y luego usa tiempo
+    # call .title                 # Solo la primera vez
+
+
 
     return
 
@@ -560,32 +602,8 @@ label .idioma:
 # --- 4.2. Label local: Configuración de accesibilidad (first run) ---
 label .accessibility:
     call screen confirm(_("¿Deseas configura las opciones de accesibilidad?"), [Preference("accessibility menu"), Return(True)], Return(False) )
-    pause 0.1
     # Si el jugador acepta, se abre el menú de preferencias (accesibilidad).
-    # Ren'Py restaurará automáticamente la pantalla al volver.
     
-    return
-
-# --- 4.3. Label local: Actualización --- # TODO: Arreglar
-label .updater: 
-
-    # Mostramos aviso temporal mientras Ren'Py consulta el servidor (0.1s para que dibuje la pantalla antes de congelar la red)
-    show screen pantalla_aviso(title=_("Conectando"), message=_("Buscando actualizaciones disponibles..."), time=3.1, ok_action=Return(False))
-    pause 0.1
-
-    # Comprobamos si hay actualización (devuelve True o False)
-    $ hay_actualizacion = updater.can_update(UPDATE_URL)
-
-    hide screen pantalla_aviso
-
-    # Si hay actualización, preguntamos al jugador usando tus 2 botones
-    if hay_actualizacion:
-        call screen pantalla_aviso(title=_("¡Actualización disponible!"), message=_("Se ha encontrado una nueva versión del juego. ¿Deseas descargarla e instalarla ahora?"), ok_text=_("Actualizar ahora"), ok_action=Return(True), cancel_text=_("Más tarde"), cancel_action=Return(False))
-
-        # Si el jugador pulsó "Actualizar ahora" (_return es True)
-        if _return:
-            $ updater.update(UPDATE_URL, restart=True)
-
     return
 
 # --- 4.4. Label local: Verificación de edad y DLC ---
@@ -605,55 +623,97 @@ label .age_verification:
     if age_upper < 18:
         # Menor de edad confirmado: denegar acceso al DLC.
         if EROGE:
-            show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
+            call screen popup_dialog(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido.\nEl juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
         elif persistent.first_run:
-            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
+            call screen popup_dialog(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido.\nDLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
         else: 
-            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), time=3)
-        pause 0.1 #4->3
-        hide screen pantalla_aviso
+            call screen popup_dialog(_("Acceso parcial."), _("Contenido adulto deshabilitado."), time=2)
+
         $ persistent.adult_dlc_installed = False
-        # TODO: verla forma de modificar el rated a "all [restinged]"
+        # TODO: verla forma de modificar el rated a "all [adult restinged]"
         # No se marca persistent.age_verified, pero se permite continuar con el juego base.
     elif age_lower >= 18:
         # Mayor de edad confirmado: permitir acceso.
+        $ persistent.adult_dlc_installed = True # Restaura el dlc si se alcanza la mayoria de edad.
         $ persistent.age_verified = True
-        $ persistent.adult_dlc_installed = True
     else:
         # Rango desconocido (ej. escritorio, (-1, 150)): no se puede verificar.
-        # Se muestra un aviso y se permite continuar, pero no se autoriza el DLC.
-        call screen pantalla_aviso(_("Verificación de edad no disponible."), _("No se pudo verificar tu edad.\n\n¿Eres mayor de edad."), ok_text=_("Sí"), ok_action=Return(True), cancel_text=_("No"), cancel_action=Return(False))
-        pause 1.0 #4
-        hide screen pantalla_aviso
+        call screen popup_dialog(_("Verificación de edad no disponible."), _("No se pudo verificar tu edad.\n¿Eres mayor de edad."), ok_text=_("Sí"), ok_action=Return(True), cancel_text=_("No"), cancel_action=Return(False))
+
         if not _return and EROGE:
-            show screen pantalla_aviso(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
+            call screen popup_dialog(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
         elif not _return and persistent.first_run:
-            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
+            call screen popup_dialog(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
             $ persistent.adult_dlc_installed = False
-            # TODO: verla forma de modificar el rated a "all [restinged]"
+            # TODO: modificar el rated a "all [adult restinged]"
             # No se marca persistent.age_verified, pero se permite continuar con el juego base.
         elif not _return: 
-            show screen pantalla_aviso(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), time=3)
-            $ persistent.adult_dlc_installed = False
-            # TODO: verla forma de modificar el rated a "all [restinged]"
-            # No se marca persistent.age_verified, pero se permite continuar con el juego base.
+            call screen popup_dialog(_("Acceso parcial."), _("Contenido adulto deshabilitado."), time=3)
         else:
-            $ persistent.age_verified = True
             $ persistent.adult_dlc_installed = True
-        # No se marca persistent.splash_edad_ok.
-        pause 0.1
-        hide screen pantalla_aviso
+            $ persistent.age_verified = True
+            
     return
 
-# --- 4.5. Label local: Créditos y disclaimers esenciales ---
-label .credits:
-    # Créditos del motor (siempre se muestran, temporizados).
-    #[X] scene black
-    show screen texto_centrado(CREDITS_RENPY, tiempo=3.0)
-    pause 3.0
-    hide screen texto_centrado
+# --- 4.5. Label local: Actualización ---   
+label .updater:
+    # TODO: 1.Arreglar
+    #       2.Que ocurra una vez al mes, semana o nunca [preference?]
 
-    # # Disclaimers: primera vez requiere aceptación explícita.
+    if persistent.first_run:
+        return
+
+    # Mostramos aviso temporal mientras Ren'Py consulta el servidor (0.1s para que dibuje la pantalla antes de congelar la red)
+    call screen confirm(_("Conectando"), message=_("Buscando actualizaciones disponibles..."), time=1.8, ok_action=Return(False))
+
+    # Comprobamos si hay actualización (devuelve True o False)
+    $ hay_actualizacion = updater.can_update(UPDATE_URL)
+
+    # Si hay actualización, preguntamos al jugador
+    if hay_actualizacion:
+        call screen popup_dialog(title=_("¡Actualización disponible!"), message=_("Se ha encontrado una nueva versión del juego. ¿Deseas descargarla e instalarla ahora?"), ok_text=_("Actualizar ahora"), ok_action=Return(True), cancel_text=_("Más tarde"), cancel_action=Return(False))
+
+        # Si el jugador pulsó "Actualizar ahora" (_return es True)
+        if _return:
+            $ updater.update(UPDATE_URL, restart=True)
+
+    return
+
+# --- 4.6. Label local: Créditos y disclaimers esenciales ---
+label .credits:
+    # TODO: en firstrun, una pantalla para cada uno (developer, motor, publisher)
+    #       despues de first run una pantalla por los 3
+
+    if not persistent.first_run:
+        show screen skip_splash_button
+
+    ## Creditos de Developer # TODO: modificar
+    # show screen logo_centrado(_("Hecho por [build.developer]"), time=1.8)
+    # pause 1.8
+    # hide screen logo_centrado
+
+    ## Créditos del motor # TODO: modificar
+    show screen logo_centrado(_("Hecho con Ren'Py."), time=1.8)
+    pause 1.8
+    hide screen logo_centrado
+
+    ## Creditos de Publisher # TODO: modificar
+    # show screen logo_centrado(_("Publicado por [build.publisher]"), time=1.8)
+    # pause 1.8
+    # hide screen logo_centrado
+
+    return
+
+# El tiempo estándar para un splash screen de créditos en videojuegos es de entre 2 y 3 segundos por pantalla.
+# Para evitar que los jugadores se frustren antes de llegar al menú principal, toma en cuenta estas prácticas:
+# • Duración total: Si tienes varias pantallas (motor gráfico, publisher y desarrollador), procura que el total acumulado no supere los 6 a 8 segundos.
+# • Omisión (Skip): Permite saltar las pantallas presionando cualquier botón o tecla, especialmente después de que el jugador haya iniciado el juego por primera vez.
+# • Agrupación: Si tienes varios logos secundarios (como middleware o herramientas), agrúpalos en una sola imagen para reducir el número de pantallas.
+# • Carga en segundo plano: Aprovecha este tiempo para cargar los recursos del menú principal y disimular la espera.
+
+# --- 4.7. Label local: Discliamers () ---
+
+    # # Disclaimers: primera vez requiere aceptación explícita. 
     # if not persistent.splash_disclaimers_ok:
     #     call screen disclaimer_con_aceptar(TEXT_FICTION + "\n\n" + TEXT_COPYRIGHT)
     #     if persistent.adult_dlc_installed:
@@ -667,30 +727,42 @@ label .credits:
     #         show screen texto_centrado(TEXT_ADULT_CONTENT, tiempo=5.0)
     #         pause 5
     #         hide screen texto_centrado
-    return
 
-# --- 4.6. Label local: Discliamers () ---
 label .disclaimers:
 
-    if not persistent.splash_disclaimers_ok:
+    if not persistent.splash_disclaimers_ok:  # TODO: hacer screen disclaimer, cambiar popup_dialog
         # CASO 2 (Sin tiempo -> Muestra botón(es))
-        call screen pantalla_aviso(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.", bg="#f00", ok_text="OK", ok_action=[SetField(persistent, "aviso_aceptado", True), Return(True)])
+        # Varios disclaimer detallados
+        call screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.", bg="#f00", ok_text="OK", ok_action=[SetField(persistent, "aviso_aceptado", True), Return(True)])
     else:
         # CASO 1 (Con tiempo -> Oculta botones automáticamente y cierra solo)
-        call screen pantalla_aviso(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas.", bg="#0f0", time=3.0)
+        # un solo disclaimer acortado e invitando a visitar el "acerca de"(about) 
+        show screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas.", bg="#0f0", time=3.0)
+        pause 1.8
+        hide screen popup_dialog
     return
 
-
-
-# --- 4.7. Label local: Título del juego (opcional) ---
+# --- 4.8. Label local: Título del juego (opcional) ---
 label .title:
     # Sección opcional; se puede desactivar comentando esta llamada o la línea.
-    #[X] scene black
-    show screen texto_centrado(GAME_TITLE, GAME_SUBTITLE, tiempo=3.0)
-    pause 3.0
+    # TODO: en vez del titulo nomal, en firstrun poner un video
+    show screen texto_centrado(GAME_TITLE, GAME_SUBTITLE, tiempo=3.0) # TODO: usar screen logo, # TODO cambiar a call screen, quitar pause hide
+    pause 1.8
     hide screen texto_centrado
     with dissolve
     return
+
+# --- 4.6. Label local: Punto --- #
+label .end_splashscreen:
+    ## Magias finales, pero ya no retardar más terminar la splash
+
+    # Nos aseguramos de ocultar el botón si terminó por tiempo normal
+    hide screen boton_saltar_splash
+    
+    # El return en el splashscreen siempre envía al main_menu
+    return
+
+
 
 # --- 5. FUNCIÓN AUXILIAR: ESCANEO DE IDIOMAS --------------------------------
 # Inspirada en launcher/game/preferences.rpy.

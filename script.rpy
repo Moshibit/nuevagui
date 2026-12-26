@@ -57,21 +57,20 @@ label title(message, subtitle=None):
 
     return
 
-
 label start:
     # Antes de iniciar aqui se hacen cambios
     $ _quit_slot = "quitsave"
 
 label .fist_run_experience:
     # animación / bienvenida / guía / tutorial /
-    if persistent.first_run:
+    if persistent.first_run: #TODO: Modificar, si se hace replay o se quiere no se activa
         "Este es el la experiencia exclusiva de la primera vez..."
         
-        $ _history_list.clear()
+        ## Fin de .first_run_experience
+        #$ _history_list.clear()
         $ persistent.first_run = False
         # $ renpy.save_persistent()
         
-
 
 # # --- 4.6. Label local: Experiencia narrativa de bienvenida (first run) ---
 # label .narrativa_bienvenida:
@@ -79,10 +78,10 @@ label .fist_run_experience:
 #         return
 
 #     # --- RESTRICCIONES TEMPORALES ---
-#     $ _history = False                # Desactivar historial
-#     $ renpy.block_rollback()          # Bloquear rollback
-#     $ _game_menu_screen = None        # Deshabilitar menú de juego (guardar/cargar)
-#     $ quick_menu = False              # Ocultar menú rápido
+#     #[X] $ _history = False                # Desactivar historial
+#     #[X] $ renpy.block_rollback()          # Bloquear rollback
+#     #[X] $ _game_menu_screen = None        # Deshabilitar menú de juego (guardar/cargar)
+#     #[X] $ quick_menu = False              # Ocultar menú rápido
 
 #     # --- MINI-PRÓLOGO (contenido editable) ---
 #     #[X] scene black
@@ -93,11 +92,11 @@ label .fist_run_experience:
 #     # Aquí se pueden añadir diálogos, imágenes, etc.
 
 #     # --- RESTAURAR PREFERENCIAS ---
-#     $ _history = True
-#     $ _game_menu_screen = "save"      # Restaurar valor por defecto (o el que uses)
-#     $ quick_menu = True
-#     # Nota: renpy.block_rollback() solo bloquea hasta ese punto; el rollback
-#     # vuelve a estar disponible para acciones posteriores.
+#     #[X] $ _history = True
+#     #[X] $ _game_menu_screen = "save"      # Restaurar valor por defecto (o el que uses)
+#     #[X] $ quick_menu = True
+#     #[X] # Nota: renpy.block_rollback() solo bloquea hasta ese punto; el rollback
+#     #[X] # vuelve a estar disponible para acciones posteriores.
 
 #     $ persistent.splash_narrativa_ok = True
 #     return
@@ -144,7 +143,14 @@ label .true_start:
     "3"
 
     return # return temporal
-        
+
+    # label .prolog:
+    #     # primera vez psa normal, segundo, se pregunta si se quiere ver ??????
+    #     pass
+
+    # label .common_rute:
+    #     pass
+
 
     "Ruta común..."
     "Avanzas por la calle"

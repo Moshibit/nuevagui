@@ -11,28 +11,19 @@ define build.year = "2026"  # [+] <- NOTE:puede que cambie con actualizaciones, 
 define build.developer = "developer_team"
 
 define build.edition = "standar" # [+]
-## CHECE ONE: [demo, _trial, press, standar, premium]
+## CHOICE ONE: [demo, _trial, press, standar, premium] / censored
 
 define build.rated = "all" # [+]
-## CHECE ONE: [all, censored, 18+]
+## CHOICE ONE: [all, censored, 18+]
 
-# • ESRB (Norteamérica): E, E10+, T, M, AO, RP, RP 17+
-# • PEGI (Europa): 3, 7, 12, 16, 18, !
-# • CERO (Japón): A, B, C, D, Z
-# • USK (Alemania): 0, 6, 12, 16, 18
-# • ACB (Australia): G, PG, M, MA 15+, R 18+, RC
-# • ClassInd (Brasil): L, 10, 12, 14, 16, 18
-# • GRAC (Corea del Sur): ALL, 12, 15, 19
-# • GSRR (Taiwán): 0+, 6+, 12+, 15+, 18+
-# • SMECCV (México): A, B, B15, C, D
-# • IARC (Global / Digital): 3+, 7+, 12+, 16+, 18+
-
+define build.region = "global"
+## 
 
 define build.market = "general"
-## CHECE ONE: [general, Steam, itch.io, None]
+## CHOICE ONE: [general, Steam, itch.io, None]
 
 define build.platform = "multiplataform"
-## CHECE ONE: [multiplataform, PC, Linux, Macintosh, Windows, Android, _iOS, Web]
+## CHOICE ONE: [multiplataform, PC, Linux, Macintosh, Windows, Android, _iOS, Web]
 
 
 # temporal TODO: ??? 
@@ -99,6 +90,28 @@ init python:
         "steam": "Steam",
         "itch": "Itch.io",
         "general": "General"
+    }
+
+# • ESRB (Norteamérica): E, E10+, T, M, AO, RP, RP 17+
+# • PEGI (Europa): 3, 7, 12, 16, 18, !
+# • CERO (Japón): A, B, C, D, Z
+# • USK (Alemania): 0, 6, 12, 16, 18
+# • ACB (Australia): G, PG, M, MA 15+, R 18+, RC
+# • ClassInd (Brasil): L, 10, 12, 14, 16, 18
+# • GRAC (Corea del Sur): ALL, 12, 15, 19
+# • GSRR (Taiwán): 0+, 6+, 12+, 15+, 18+
+# • SMECCV (México): A, B, B15, C, D
+# • IARC (Global / Digital): 3+, 7+, 12+, 16+, 18+
+
+    # Regiones
+    ragions = [
+        "global", "europea", "asia", "america" 
+    ]
+
+
+    # Clasificaciones
+    rates = {
+        "all", "+16", "+18"
     }
 
     # Versión 2.0: Crear variables específicas para GUI
