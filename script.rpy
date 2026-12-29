@@ -5,7 +5,7 @@
 define e = Character("Eileen")
 
 # --- Presistentes ---
-default persistent.first_start= False
+default persistent.first_start = False
 default persistent.first_run = True
 default persistent.end_game = False
 
@@ -17,7 +17,7 @@ default persistent.ends = set()
 default persistent.adult_dlc_installed = False
 
 # Variable para controlar el contenido de la primera ejecución.
-default persistent.first_run_completed = False
+default persistent.first_run_completed = False # TODO: DELETE?
 
 # --- Persistentes de splash
 default persistent.chose_lang = False

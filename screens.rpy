@@ -1004,13 +1004,13 @@ screen about():
 
             label "[config.name!t]"
             text _("Versión [config.version!t]\n")
-            text _("Edición [gui.edition] [gui.rated]")
-            text _("[gui.platform] [gui.market]\n")
+            text _("Edición [build.edition] [build.rated]")
+            text _("[gui.platform] [build.market]\n")
 
-            # TODO: hacer funcionar
+            # TODO: hacer funcionar. se revisa la carpeta dlc y hace la lista.
             ## DLC instalados
-            if gui.dlc:
-                text "[gui.dlc]"
+            #if gui.dlc:
+            #    text "[buld.dlc]"
 
             ## 'gui.about' se ajusta habitualmente en 'options.rpy'.
             if gui.about:

@@ -1,31 +1,4 @@
 ﻿
-## Información de build ########################################################
-##
-## TODO: ??
-
-#init offset = -2
-
-define build.year = "2026"  # [+] <- NOTE:puede que cambie con actualizaciones, parches o dlcs
-# EXAMPLE: [2020, 2000-2020]
-
-define build.developer = "developer_team"
-
-define build.edition = "standar" # [+]
-## CHOICE ONE: [demo, _trial, press, standar, premium] / censored
-
-define build.rated = "all" # [+]
-## CHOICE ONE: [all, censored, 18+]
-
-define build.region = "global"
-## 
-
-define build.market = "general"
-## CHOICE ONE: [general, Steam, itch.io, None]
-
-define build.platform = "multiplataform"
-## CHOICE ONE: [multiplataform, PC, Linux, Macintosh, Windows, Android, _iOS, Web]
-
-
 # temporal TODO: ??? 
 define my_config.dlc = []
 

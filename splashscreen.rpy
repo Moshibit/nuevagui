@@ -294,30 +294,78 @@
 
 
 ## @Config: Textos de los disclaimers esenciales (editables).
-define TEXT_FICTION = _("Esta es una obra de ficción. Personajes, lugares y acontecimientos son ficticios. Cualquier semejanza con la realidad es coincidencia.")
-define TEXT_COPYRIGHT = _("© 20xx estudio_test. Todos los derechos reservados.")
-define TEXT_ADULT_CONTENT = _("Este juego contiene contenido sexual explícito. Solo para mayores de 18 años. Todos los personajes son adultos.")
-define TEXT_ADULT_WARNING = _("Si no eres mayor de edad, no debes acceder a este contenido.")
+
+define COPYRIGHT_TEXT = _("© 20xx estudio_test. Todos los derechos reservados.")
+
+define FICTION_TEXT = _("""[config.name] es una obra de ficción. Personajes, lugares, eventos, opiniones y situaciones son ficticios o ficcionalizados. Cualquier parecido con personas, grupos, instituciones o hechos reales es mera coincidencia y no debe interpretarse como identificación, difamación ni representación de la realidad.""")
+define CONTENT_TEXT = _("""Advertencia de contenido: esta obra puede incluir violencia, muerte, abuso, acoso, trauma, trastornos mentales, autolesión o suicidio, consumo de sustancias, lenguaje soez y otras situaciones potencialmente angustiosas, presentadas de forma explícita, implícita o sugerida. Se recomienda discreción a personas sensibles.""")
+define ADULT_CONTENT_TEXT = _("""Esta obra puede incluir contenido sexual, desnudez, lenguaje explícito y escenas de intimidad. Todo personaje que participe en actos sexuales es mayor de edad (18+). La obra no contiene ni promueve contenido sexual con menores ni sexualización de menores; cualquier ambigüedad debe entenderse como no intencional y referida a personajes adultos.""")
+define ADULT_WARNING_TEXT = _("Si no eres mayor de edad, no debes acceder a este contenido.")
+
+define TEXTWALL_DISCLAIMER = _("""DESCARGO DE RESPONSABILIDAD Y ADVERTENCIA DE CONTENIDO — [config.name]
+
+Este descargo de responsabilidad se aplica a la visual novel [config.name], desarrollada/distribuida por [build.developer], incluidas sus versiones oficiales, traducciones, parches, actualizaciones, material promocional y contenido adicional. Al acceder, instalar, ejecutar o consumir la obra, la persona usuaria declara haber leído y aceptado este aviso. Si no está de acuerdo, debe abstenerse de utilizar la obra.
+
+1. Obra de ficción.
+[config.name] es una obra de ficción interactiva. Personajes, nombres, diálogos, lugares, organizaciones, eventos, relaciones, opiniones, culturas, instituciones y situaciones son ficticios o han sido ficcionalizados. Cualquier parecido con personas reales, vivas o fallecidas, empresas, grupos, instituciones, religiones, países o hechos reales es mera coincidencia y no debe interpretarse como identificación, difamación, acusación ni representación de la realidad. La obra no pretende describir ni juzgar hechos reales.
+
+2. Opiniones de los personajes.
+Las opiniones, creencias, valores, decisiones y conductas expresadas por los personajes pertenecen a esos personajes ficticios y no necesariamente reflejan las del autor, desarrollador, distribuidor, traductor o personal involucrado. Su inclusión forma parte del relato y no constituye respaldo, aprobación ni recomendación.
+
+3. Contenido perturbador y violencia.
+La obra puede contener violencia física, psicológica o sexual; sangre; muerte; tortura; abuso; acoso; secuestro; guerra; discriminación; humillación; trauma; trastornos mentales; autolesión o suicidio; consumo de drogas, alcohol o tabaco; lenguaje soez; y otras situaciones potencialmente angustiosas o desencadenantes. Estas escenas pueden ser explícitas, implícitas, gráficas o sugeridas. Se recomienda discreción a personas sensibles o con antecedentes personales relacionados con estos temas.
+
+4. Contenido sexual y edad de los personajes.
+La obra puede incluir contenido sexual, desnudez, lenguaje explícito, situaciones de carácter erótico o escenas de intimidad. Todo personaje que participe en actos sexuales explícitos o implícitos es mayor de edad, esto es, tiene 18 años o más. La obra no contiene ni promueve contenido sexual con menores de edad, ni sexualización de menores. Cualquier apariencia juvenil, estilización, rasgo físico o ambigüedad narrativa debe interpretarse dentro de la ficción y no como representación de una persona menor de edad en contextos sexuales. Si alguna escena pudiera generar duda razonable al respecto, debe entenderse que se trata de personajes adultos y de una ambigüedad no intencional; la obra no busca normalizar ni sugerir lo contrario.
+
+5. No apología ni promoción.
+La obra no hace apología, glorificación, promoción ni normalización de violencia, abuso, explotación, discriminación, delitos, relaciones no consentidas, autolesión, trastornos mentales, consumo ilegal de sustancias ni de ninguna conducta ilegal o éticamente reprobable. Dichos actos, cuando aparecen, se presentan como recursos narrativos y no como modelos de conducta. El autor y los responsables de la obra condenan expresamente tales actos en la vida real. La ficción no es un manual, consejo, instrucción ni recomendación.
+
+6. Decisiones del jugador.
+Las elecciones, rutas, finales y acciones disponibles dentro de la obra son mecánicas narrativas. Que el jugador pueda seleccionar una conducta no significa que la obra la apruebe. Los finales malos, personajes moralmente cuestionables o decisiones reprobables forman parte de la ficción y no deben imitarse.
+
+7. Público objetivo y clasificación.
+La obra está dirigida a personas adultas o a público maduro según la clasificación indicada por la plataforma, tienda o distribuidor. No está destinada a menores de edad ni a personas que no puedan comprender o tolerar su contenido. Si la obra se distribuye en una plataforma con clasificación por edades, prevalece la clasificación y las normas de esa plataforma. La persona usuaria es responsable de verificar la aptitud del contenido según su edad, jurisdicción y sensibilidad.
+
+8. Sin asesoría profesional.
+Nada de lo contenido en la obra constituye asesoría legal, médica, psicológica, psiquiátrica, financiera, religiosa, política o de cualquier otra índole. Si la persona usuaria atraviesa una situación personal difícil, debe buscar ayuda profesional adecuada. La obra no sustituye tratamiento ni orientación profesional.
+
+9. Responsabilidad de uso.
+El uso de la obra es responsabilidad exclusiva de la persona usuaria. El desarrollador, distribuidor, traductores, colaboradores y plataformas no garantizan que la obra sea apta para todos los públicos ni se responsabilizan por interpretaciones, decisiones, conductas o daños derivados del consumo, interpretación o imitación del contenido. La persona usuaria asume los riesgos asociados a contenido sensible.
+
+10. Modificaciones, traducciones y contenido no oficial.
+Este descargo se refiere a la versión oficial de la obra. Mods, parches, traducciones no oficiales, ediciones modificadas, redistribuciones o contenidos de terceros no están necesariamente autorizados ni supervisados, y sus responsables no representan al desarrollador ni al distribuidor. La persona usuaria debe verificar la legalidad y seguridad de dichos contenidos.
+
+11. Derechos y contacto.
+La obra y sus elementos están protegidos por las normas de propiedad intelectual aplicables. Este aviso no concede derechos sobre la obra. Para reportar contenido, errores, inquietudes o solicitudes relacionadas con clasificación, accesibilidad o seguridad, debe contactarse con [build.contact] o [build.email]. Este descargo puede actualizarse; la versión vigente será la publicada por el responsable de la obra.
+
+Aceptación.
+Al continuar, la persona usuaria confirma que es mayor de edad o cuenta con autorización y madurez suficiente según la legislación aplicable, que comprende que se trata de una obra de ficción con contenido potencialmente sensible, y que acepta consumirla bajo su propia responsabilidad. Si no acepta estas condiciones, debe cerrar y no utilizar la obra.""")
+
+define DISCLAIMER_SUMMARY = _("""[config.name] es una obra de ficción. Personajes, lugares, eventos y opiniones son ficticios o ficcionalizados; cualquier parecido con la realidad es mera coincidencia.
+
+Advertencia: puede incluir violencia, muerte, abuso, trauma, trastornos mentales, autolesión o suicidio, consumo de sustancias, lenguaje soez y otras situaciones sensibles. Puede incluir contenido sexual, desnudez e intimidad; todo personaje en actos sexuales es mayor de edad (18+) y no se promueve contenido sexual con menores ni sexualización de menores.
+
+Los avisos completos ya fueron aceptados al primer inicio. Consultá el descargo íntegro en la sección Acerca de (About). Se recomienda discreción a personas sensibles.""")
 
 ## @Config: Créditos del motor y publisher (placeholder).
 define CREDITS_PUBLISHER = _("publisher_name - año")
 define CREDITS_DEVELOPER = _("Creditos de developrer")
 
-## @Config: Título del juego (sección opcional).
-define GAME_TITLE = "Nombre del Juego"
-define GAME_SUBTITLE = "Subtítulo opcional"
-
 ## @Config: Updater
 # URL base donde estará tu archivo updates.json
-define UPDATE_URL = "https://tudominio.com"
+define UPDATE_URL = "https://tudominio.ext"
 
 # Variable para recordar si hay actualización disponible en el menú
 default hay_actualizacion = False
 
 # --- 2. PERSISTENCIA INDEPENDIENTE (FIRST RUN) -----------------------------
 
-default persistent.splash_ok = False      # splash completado por primera vez
+default persistent.first_splash = True # splash completado por primera vez
 default persistent.age_verified = False
+
+# --- ?. Varaibles de splashscreen ------------------------------------------
+default skip_splash = False
 
 # --- 3. PANTALLAS REUTILIZABLES (SCREENS) ----------------------------------
 
@@ -325,7 +373,7 @@ screen popup_dialog(title, message=None, ok_text=_("Aceptar"), ok_action=Return(
     # TODO: hacer mas bonita, similar a screen confirm. @ cambiar nombre
     modal True
 
-    zorder 150 #250?
+    zorder 150
 
     style_prefix "confirm"
 
@@ -516,7 +564,7 @@ screen logo_centrado(titulo, subtitulo=None, logo=None, time=None):
         spacing 20
 
         add Composite((100, 300),(0, 0), Solid("#3a6ea5"), (10, 40), Text("Ícono\nLogo", size=16)): # [X]
-        # add logo: # TODO: remplazar Placeholder por add logo
+        # add logo: # TODO: remplazar Placeholder(la linea de arriba) por add logo
             xalign 0.5
 
         text titulo:
@@ -544,17 +592,21 @@ screen disclaimer_con_aceptar(texto):
         align (0.5, 0.5)
         spacing 30
         text texto font "DejaVuSans.ttf" size 28 color "#ffffff" text_align 0.5 xalign 0.5
-        textbutton _("Aceptar") action [SetVariable("persistent.splash_disclaimers_ok", True), Return()]
+        textbutton _("Aceptar") action Return()
 
 
 screen skip_splash_button():
     # Asegura que el botón siempre esté por encima de las imágenes del splash
-    zorder 150
+    zorder 175
 
-    textbutton "Saltar >>":
-        # Posición en la esquina inferior derecha
-        align (1.0, 1.0)
-        offset (-40, -40)
+    textbutton _("Saltar >>"):
+        # Posición en la esquina superiror derecha
+        align (1.0, 0.0)
+        offset (-40, 40)
+
+        # Fondo y padding para que parezca botón
+        background "#444444"
+        padding (24, 10)
 
         # Estilo del texto del botón
         text_size 28
@@ -563,7 +615,11 @@ screen skip_splash_button():
         text_outlines [(2, "#000000", 0, 0)]
 
         # Acción: oculta este botón y salta al final del splashscreen
-        action [Hide("boton_saltar_splash"), Jump("splashscreen.end_splashscreen")]
+        action [
+            SetVariable("skip_splash", True),
+            Hide("skip_splash_button"),
+            Function(renpy.end_interaction, None),
+        ]
 
 # --- 4. LÓGICA PRINCIPAL (LABEL GLOBAL) ------------------------------------
 
@@ -575,22 +631,20 @@ label splashscreen:
     $ quick_menu = False
     $ _skipping = False
     $ _rollback = False
-    $ if persistent.first_run: _dismiss_pause = False
+    $ if persistent.first_splash: _dismiss_pause = False
 
     # --- SECUENCIA CONDICIONAL ---
-    if not persistent.splash_ok and not config.developer:
+    if persistent.first_splash and not config.developer:
         call .idioma            # Solo 1 Vez
         call .accessibility     # Solo 1 Vez
-    $ persistent.splash_ok = True
-    call .age_verification
-    call .end_splashscreen
+    call .age_verification      # una vez vrificada no vuelve, 
     # call .updater               # Nunca la primera vez
     call .credits               # la primera vez no se puede pasar por clicks 
-    # call .disclaimers           # Solo 1 vez se da acepta. y luego usa tiempo
-    # call .title                 # Solo la primera vez
+    call .disclaimers           # Solo 1 vez se da acepta. y luego usa tiempo
+    call .title                 # Solo la primera vez
+    call .end_splashscreen
 
-
-
+    # El return en el splashscreen siempre envía al main_menu
     return
 
 # --- 4.1. Label local: Selección de idioma (first run) ---
@@ -624,7 +678,7 @@ label .age_verification:
         # Menor de edad confirmado: denegar acceso al DLC.
         if EROGE:
             call screen popup_dialog(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido.\nEl juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
-        elif persistent.first_run:
+        elif persistent.first_splash:
             call screen popup_dialog(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido.\nDLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
         else: 
             call screen popup_dialog(_("Acceso parcial."), _("Contenido adulto deshabilitado."), time=2)
@@ -642,7 +696,7 @@ label .age_verification:
 
         if not _return and EROGE:
             call screen popup_dialog(_("Acceso denegado."), _("Debes ser mayor de 18 años para acceder a este contenido, El juego se cerrará."), ok_text=_("Aceptar"), ok_action=[Return(True), Quit(confirm=False)])
-        elif not _return and persistent.first_run:
+        elif not _return and persistent.first_splash:
             call screen popup_dialog(_("Acceso parcial."), _("Debes ser mayor de 18 años para acceder a este contenido, DLC adulto deshabilitado."), ok_text=_("Aceptar"), ok_action=Return(True))
             $ persistent.adult_dlc_installed = False
             # TODO: modificar el rated a "all [adult restinged]"
@@ -658,9 +712,9 @@ label .age_verification:
 # --- 4.5. Label local: Actualización ---   
 label .updater:
     # TODO: 1.Arreglar
-    #       2.Que ocurra una vez al mes, semana o nunca [preference?]
+    #       2. ocurre una vez al mes, semana o nunca [añadir preference?]
 
-    if persistent.first_run:
+    if persistent.first_splash:
         return
 
     # Mostramos aviso temporal mientras Ren'Py consulta el servidor (0.1s para que dibuje la pantalla antes de congelar la red)
@@ -681,26 +735,20 @@ label .updater:
 
 # --- 4.6. Label local: Créditos y disclaimers esenciales ---
 label .credits:
-    # TODO: en firstrun, una pantalla para cada uno (developer, motor, publisher)
-    #       despues de first run una pantalla por los 3
+    # TODO: despues de first run una pantalla por los 3
 
-    if not persistent.first_run:
+    if not persistent.first_splash:
         show screen skip_splash_button
 
-    ## Creditos de Developer # TODO: modificar
-    # show screen logo_centrado(_("Hecho por [build.developer]"), time=1.8)
-    # pause 1.8
-    # hide screen logo_centrado
-
-    ## Créditos del motor # TODO: modificar
-    show screen logo_centrado(_("Hecho con Ren'Py."), time=1.8)
-    pause 1.8
-    hide screen logo_centrado
-
-    ## Creditos de Publisher # TODO: modificar
-    # show screen logo_centrado(_("Publicado por [build.publisher]"), time=1.8)
-    # pause 1.8
-    # hide screen logo_centrado
+    if persistent.first_splash:
+        # Creditos de Developer # TODO: modificar
+        call screen logo_centrado(_("Hecho por [build.developer]"), time=1.8)
+        call screen logo_centrado(_("Hecho con Ren'Py."), time=1.8)
+        call screen logo_centrado(_("Publicado por [build.publisher]"), time=1.8)
+    else: # TODO: modificar a uno de 3 juntos
+        show screen logo_centrado(_("los 3 EN 1"), time=2.8)
+        pause 2.8
+        hide screen logo_centrado
 
     return
 
@@ -713,55 +761,52 @@ label .credits:
 
 # --- 4.7. Label local: Discliamers () ---
 
-    # # Disclaimers: primera vez requiere aceptación explícita. 
-    # if not persistent.splash_disclaimers_ok:
-    #     call screen disclaimer_con_aceptar(TEXT_FICTION + "\n\n" + TEXT_COPYRIGHT)
-    #     if persistent.adult_dlc_installed:
-    #         call screen disclaimer_con_aceptar(TEXT_ADULT_CONTENT + "\n\n" + TEXT_ADULT_WARNING)
-    # else:
-    #     # Ejecuciones posteriores: solo aviso temporizado.
-    #     show screen texto_centrado(TEXT_FICTION, tiempo=5.0)
-    #     pause 5.0
-    #     hide screen texto_centrado
-    #     if persistent.adult_dlc_installed:
-    #         show screen texto_centrado(TEXT_ADULT_CONTENT, tiempo=5.0)
-    #         pause 5
-    #         hide screen texto_centrado
-
 label .disclaimers:
+    if skip_splash:
+        return
 
-    if not persistent.splash_disclaimers_ok:  # TODO: hacer screen disclaimer, cambiar popup_dialog
-        # CASO 2 (Sin tiempo -> Muestra botón(es))
-        # Varios disclaimer detallados
-        call screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas. Al continuar confirmas que has leído este aviso.", bg="#f00", ok_text="OK", ok_action=[SetField(persistent, "aviso_aceptado", True), Return(True)])
-    else:
-        # CASO 1 (Con tiempo -> Oculta botones automáticamente y cierra solo)
+    if persistent.first_splash:
+        # (Con tiempo -> Oculta botones automáticamente y cierra solo)
         # un solo disclaimer acortado e invitando a visitar el "acerca de"(about) 
-        show screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message="Este juego contiene escenas intensas.", bg="#0f0", time=3.0)
-        pause 1.8
+        call screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message=FICTION_TEXT, ok_text="OK", ok_action=Return(True))
+        call screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message=CONTENT_TEXT, ok_text="OK", ok_action=Return(True))
+        call screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message=ADULT_CONTENT_TEXT, ok_text="OK", ok_action=Return(True))
+    else:  # TODO: hacer screen disclaimer
+        # (Sin tiempo -> Muestra botón(es))
+        # Varios disclaimer en uno
+        show screen popup_dialog(title="ADVERTENCIA DE CONTENIDO", message=DISCLAIMER_SUMMARY, time=3.8, ok_action=Return(True))
+        pause 3.8
         hide screen popup_dialog
+
     return
 
 # --- 4.8. Label local: Título del juego (opcional) ---
-label .title:
-    # Sección opcional; se puede desactivar comentando esta llamada o la línea.
-    # TODO: en vez del titulo nomal, en firstrun poner un video
-    show screen texto_centrado(GAME_TITLE, GAME_SUBTITLE, tiempo=3.0) # TODO: usar screen logo, # TODO cambiar a call screen, quitar pause hide
-    pause 1.8
-    hide screen texto_centrado
-    with dissolve
-    return
+label .title: # Sección opcional; se puede desactivar comentando esta llamada o la línea.
+    if skip_splash:
+        return
+    
+    if persistent.first_splash:
+        pass # TODO: cambiar pass por un video: hacer show y hide. o ira a lavel y regresar.
+            #        tenerlo en una label para poder usarlo en modo replay y galeria
+    else:
+        show screen logo_centrado(config.name, build.GAME_SUBTITLE, time=1.8)
+        pause 1.8
+        hide screen logo_centrado
+        #with dissolve
+        return
 
 # --- 4.6. Label local: Punto --- #
 label .end_splashscreen:
-    ## Magias finales, pero ya no retardar más terminar la splash
+    ## aqui van las Magias finales, pero no incluir MUCHO retardo que hya terminar la splashSCREEN
 
     # Nos aseguramos de ocultar el botón si terminó por tiempo normal
-    hide screen boton_saltar_splash
-    
-    # El return en el splashscreen siempre envía al main_menu
-    return
+    hide screen logo_centrado
+    hide screen popup_dialog
+    hide screen skip_splash_button
 
+    $ persistent.first_splash = False
+    
+    return
 
 
 # --- 5. FUNCIÓN AUXILIAR: ESCANEO DE IDIOMAS --------------------------------
